@@ -13,7 +13,7 @@ export default function MajorProjectsSection({ projects = majorProjects }: { pro
             <span>Major Projects</span>
           </h4>
           <p className="text-xs md:text-sm text-zinc-400 mt-0.5">
-            Flagship full-stack & AI platforms engineered with distributed architecture, multi-agent systems, and production reliability.
+            Flagship full-stack & AI platforms built and load-tested for production.
           </p>
         </div>
         <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20 shrink-0 self-start sm:self-auto">

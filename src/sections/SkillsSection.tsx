@@ -15,7 +15,7 @@ export default function SkillsSection() {
             <p>Skills</p>
           </SectionHeadingPill>
 
-          <SectionHeading subText="From crafting responsive UIs to building scalable backends, here are the technologies I work with.">
+          <SectionHeading subText="The stack I ship production systems with: backend services, AI agents and the frontends on top.">
             My Toolkit
           </SectionHeading>
 
@@ -26,8 +26,6 @@ export default function SkillsSection() {
               <div className="mt-4 flex items-center flex-wrap gap-3">
                 <SkillsBadge icon="js">JavaScript</SkillsBadge>
                 <SkillsBadge icon="ts">TypeScript</SkillsBadge>
-                <SkillsBadge icon="html">HTML</SkillsBadge>
-                <SkillsBadge icon="css">CSS</SkillsBadge>
                 <SkillsBadge icon="cpp">C++</SkillsBadge>
                 <SkillsBadge icon="python">Python</SkillsBadge>
               </div>
@@ -53,11 +51,14 @@ export default function SkillsSection() {
               <div className="mt-4 flex items-center flex-wrap gap-3">
                 <SkillsBadge icon="langchain">LangChain</SkillsBadge>
                 <SkillsBadge icon="langgraph">LangGraph</SkillsBadge>
-                <SkillsBadge icon="gemini">Gemini API</SkillsBadge>
                 <SkillsBadge icon="tensorflow">TensorFlow</SkillsBadge>
-                <SkillsBadge icon="openai">OpenAI API</SkillsBadge>
                 <SkillsBadge icon="ollama">Ollama</SkillsBadge>
-                <SkillsBadge icon="groq">Groq API</SkillsBadge>
+                <SkillsBadge icon="rag">RAG &amp; Evals</SkillsBadge>
+                <SkillsBadge icon="mediapipe">MediaPipe</SkillsBadge>
+                <SkillsBadge icon="opencv">OpenCV</SkillsBadge>
+                <SkillsBadge icon="claude">Claude Code</SkillsBadge>
+                <SkillsBadge icon="openai">Codex CLI</SkillsBadge>
+                <SkillsBadge icon="mcp">MCP</SkillsBadge>
               </div>
             </div>
 
@@ -86,7 +87,6 @@ export default function SkillsSection() {
                 <SkillsBadge icon="npm">npm</SkillsBadge>
                 <SkillsBadge icon="bun">Bun</SkillsBadge>
                 <SkillsBadge icon="vscode">VS Code</SkillsBadge>
-                <SkillsBadge icon="wordpress">WordPress</SkillsBadge>
               </div>
             </div>
           </div>

@@ -15,7 +15,7 @@ export default function IntroSection() {
     <>
       <section id="intro" className="w-full pt-30 md:pt-40">
         <div className="container w-full">
-          <div className="space-y-6 md:space-y-8">
+          <div className="load-stagger space-y-6 md:space-y-8">
             <SectionHeadingPill>
               <Handshake size={18} className="text-purple-400" />
               <p>Introduction</p>
@@ -64,10 +64,8 @@ export default function IntroSection() {
             </div>
 
             <p className="max-w-3xl text-base leading-relaxed text-secondaryText md:text-lg md:leading-8">
-              I&apos;m a <span className="font-medium text-white">Full-Stack Developer</span> from Delhi, India,
-              building scalable web apps and AI experiences with Django, React, Next.js,
-              LangChain, Tailwind CSS, and PostgreSQL. Always learning and open to new
-              challenges — let&apos;s connect and build something impactful.
+              <span className="font-medium text-white">Founding Engineer at Twiggle</span>. I build and ship
+              backends, AI agents and full-stack products that run in production.
             </p>
 
             <div className="w-full flex items-center justify-center calendar-container ">

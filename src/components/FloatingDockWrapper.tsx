@@ -8,7 +8,35 @@ import {
   IconBrandX,
 } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useInView } from "@/hooks/useInView";
+
+// True when the visitor has scrolled to (or near) the end of the page, on any page.
+function useNearPageBottom(offset: number) {
+  const [near, setNear] = React.useState(false);
+  React.useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const { scrollHeight } = document.documentElement;
+      setNear(window.innerHeight + window.scrollY >= scrollHeight - offset);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    // Page height changes as images, videos and the GitHub graph load.
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+    };
+  }, [offset]);
+  return near;
+}
 
 export function FloatingDockWrapper() {
   const links = [
@@ -42,10 +70,10 @@ export function FloatingDockWrapper() {
     },
   ];
 
-  const inView = useInView("contact", { threshold: 0.3 });
+  const atBottom = useNearPageBottom(160);
   return (
     <AnimatePresence>
-      {!inView && (
+      {!atBottom && (
         <motion.div
           className="fixed bottom-6 right-6  md:right-1/2 md:translate-x-1/2 z-50"
           key="dock"

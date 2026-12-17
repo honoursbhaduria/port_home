@@ -33,6 +33,11 @@ export type IconsType =
   | "langgraph"
   | "gemini"
   | "openai"
+  | "opencv"
+  | "mediapipe"
+  | "claude"
+  | "mcp"
+  | "rag"
   | "ollama"
   | "groq"
   | undefined;
@@ -43,10 +48,13 @@ export type skillsBadgeType = {
   size?: "sm" | "base";
 };
 
+export type ProjectTag = "ai" | "fullstack";
+
 export type ProjectType = {
   image: string;
   video?: string;
   title: string;
+  tags: ProjectTag[];
   description: string;
   status: "Completed" | "In Progress" | "On Hold";
   isUpdatingConstantly?: boolean;

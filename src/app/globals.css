@@ -90,7 +90,7 @@
 }
 
 .main-container {
-  @apply md:min-w-2xl max-w-5xl mx-auto px-5 w-full overflow-hidden;
+  @apply md:min-w-2xl max-w-5xl mx-auto px-5 w-full overflow-clip;
 }
 
 :root {
@@ -162,6 +162,16 @@
   --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -226,4 +236,65 @@
 
 @media (prefers-reduced-motion: reduce) {
   .resume-shimmer::after { animation: none; }
+}
+
+/* Journey timeline icons: a soft light sweep, staggered with --shimmer-delay. */
+.icon-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.icon-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: icon-shimmer 3.6s ease-in-out infinite;
+  animation-delay: var(--shimmer-delay, 0s);
+}
+@keyframes icon-shimmer {
+  0% { transform: translateX(-130%); }
+  35%, 100% { transform: translateX(130%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-shimmer::after { display: none; }
+}
+
+/* ---------- Load-in and scroll reveal ----------
+   Pure CSS, so it starts with the first paint instead of waiting for JavaScript. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-load-in {
+    animation: nav-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* Intro pieces rise in one after another. */
+  .load-stagger > * {
+    animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .load-stagger > :nth-child(1) { animation-delay: 0.08s; }
+  .load-stagger > :nth-child(2) { animation-delay: 0.18s; }
+  .load-stagger > :nth-child(3) { animation-delay: 0.28s; }
+  .load-stagger > :nth-child(4) { animation-delay: 0.38s; }
+  .load-stagger > :nth-child(5) { animation-delay: 0.5s; }
+  .load-stagger > :nth-child(n + 6) { animation-delay: 0.6s; }
+
+  /* Every later section fades up as it scrolls into view (browsers without
+     scroll-driven animations simply show it). */
+  @supports (animation-timeline: view()) {
+    main section:not(#intro) > .container {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
 }

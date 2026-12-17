@@ -4,7 +4,9 @@ import { Layers, ChevronDown, Check } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { projectCounts } from "@/data/projects";
 
-export type ProjectTabType = "all" | "major" | "minor" | "users";
+export type ProjectTabType = "all" | "major" | "minor" | "users" | "games" | "ai" | "fullstack";
+
+export const projectTabIds: ProjectTabType[] = ["all", "major", "minor", "users", "games", "ai", "fullstack"];
 
 interface ProjectTabsProps {
   activeTab: ProjectTabType;
@@ -30,7 +32,7 @@ export default function ProjectTabs({
   const tabs: TabItem[] = [
     {
       id: "all",
-      label: "All Projects",
+      label: "All",
       count: projectCounts.total,
       icon: Layers,
       color: "text-zinc-400",
@@ -38,18 +40,33 @@ export default function ProjectTabs({
     },
     {
       id: "major",
-      label: "Major Projects",
+      label: "Major",
       count: projectCounts.major,
     },
     {
       id: "minor",
-      label: "Minor Projects",
+      label: "Minor",
       count: projectCounts.minor,
     },
     {
       id: "users",
-      label: "Projects with Users",
+      label: "With Users",
       count: projectCounts.users,
+    },
+    {
+      id: "games",
+      label: "Games",
+      count: projectCounts.games,
+    },
+    {
+      id: "ai",
+      label: "AI & Agents",
+      count: projectCounts.ai,
+    },
+    {
+      id: "fullstack",
+      label: "Full Stack",
+      count: projectCounts.fullstack,
     },
   ];
 
@@ -177,7 +194,7 @@ export default function ProjectTabs({
       </div>
 
       {/* Desktop / Tablet Tab Pills (>= sm) */}
-      <div className="hidden sm:flex items-center gap-2 sm:flex-wrap relative">
+      <div className="no-scrollbar relative hidden flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -185,7 +202,7 @@ export default function ProjectTabs({
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition-colors duration-250 cursor-pointer shrink-0 whitespace-nowrap ${
+              className={`relative px-3 py-2 rounded-xl text-xs lg:text-sm font-medium flex items-center gap-1.5 transition-colors duration-250 cursor-pointer shrink-0 whitespace-nowrap ${
                 isActive
                   ? "text-zinc-950 font-semibold border border-transparent"
                   : "bg-zinc-900/60 hover:bg-zinc-800/80 text-zinc-400 hover:text-zinc-200 border border-zinc-800/80"

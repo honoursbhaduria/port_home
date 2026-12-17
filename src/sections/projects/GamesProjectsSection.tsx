@@ -1,0 +1,30 @@
+"use client";
+import React from "react";
+import ProjectCard from "@/components/ProjectCard";
+import { gamesProjects } from "@/data/projects";
+
+export default function GamesProjectsSection() {
+  return (
+    <div id="games-projects" className="space-y-4">
+      <div className="flex items-start sm:items-center justify-between flex-wrap gap-2 pb-2 border-b border-zinc-900/80">
+        <div>
+          <h4 className="text-lg sm:text-xl md:text-2xl font-bold text-zinc-100 flex items-center gap-2">
+            <span>Games</span>
+          </h4>
+          <p className="text-xs md:text-sm text-zinc-400 mt-0.5">
+            Real-time 3D browser games with multiplayer, built to run anywhere with no install.
+          </p>
+        </div>
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 shrink-0 self-start sm:self-auto">
+          {gamesProjects.length} Games
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6">
+        {gamesProjects.map((project, idx) => (
+          <ProjectCard key={project.title} project={project} idx={idx} />
+        ))}
+      </div>
+    </div>
+  );
+}

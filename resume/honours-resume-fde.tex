@@ -1,0 +1,98 @@
+%-------------------------
+% Forward Deployed Engineer Resume
+% Build all resumes: scripts/build-resume.sh   (needs the fontawesome5 package)
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{resume-style}
+
+\hypersetup{
+  pdftitle={Honours Bhadauria - Forward Deployed Engineer Resume},
+  pdfauthor={Honours Bhadauria},
+  pdfsubject={Resume},
+  pdfkeywords={Forward Deployed Engineer, Founding Engineer, Full Stack, AI Agents, RAG, FastAPI, Django, LangGraph, PostgreSQL}
+}
+
+\begin{document}
+
+\resumeHeader
+
+\resumeSummary{\textbf{Forward Deployed / Founding Engineer} who turns messy customer problems into shipped software: scoping with users, building across backend, AI and frontend, deploying, and iterating on real usage.}
+
+%----------EDUCATION----------
+\section{EDUCATION}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {\href{https://www.kiet.edu/}{KIET Group of Institutions}}{2024 -- 2028}
+    {B.Tech, Computer Science $|$ CGPA: 8.2}{Ghaziabad, Uttar Pradesh}
+\resumeSubHeadingListEnd
+
+%----------EXPERIENCE----------
+\section{EXPERIENCE}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {\href{https://www.twiggle.co.in/}{Twiggle}}{Nov 2025 -- Present}
+    {Founding Engineer (Full-time, since Jul 2026); AI Engineer Intern, Nov 2025 -- Jun 2026}{Remote}
+  \resumeItemListStart
+    \resumeItem{Promoted from an 8-month AI internship to \textbf{founding engineer}; own backend and AI features end to end, from scoping with the founders to production.}
+    \resumeItem{Built the \textbf{Django} backend for personalized trip planning and recommendations, and \textbf{LangChain/LangGraph} multi-step planning workflows behind it.}
+  \resumeItemListEnd
+  \resumeSubheading
+    {\href{https://pearlthoughts.com/}{PearlThoughts}}{Jun 2026 -- Jul 2026}
+    {Full Stack Developer Intern}{Remote}
+  \resumeItemListStart
+    \resumeItem{Shipped doctor--patient scheduling features across \textbf{Django REST APIs} and \textbf{React}, with \textbf{MongoDB}, \textbf{BullMQ} background jobs and LangGraph-based flows.}
+  \resumeItemListEnd
+  \resumeSubheading
+    {\href{https://www.lawvriksh.com/}{LawVriksh}}{Apr 2026 -- May 2026}
+    {Backend Developer Intern}{Remote}
+  \resumeItemListStart
+    \resumeItem{Built \textbf{FastAPI microservices} and \textbf{gRPC} APIs for case and client management on a legal-tech platform, including auth and PDF document processing.}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------PROJECTS----------
+\section{PROJECTS}
+\resumeSubHeadingListStart
+  \resumeProject{Parkezy}{FastAPI, PostGIS, Celery, Redis, React Native}{https://parkezy-landing.vercel.app/}{https://github.com/honoursbhaduria/Parkezy-2.0}
+  \resumeItemListStart
+    \resumeItem{Two-sided parking marketplace: \textbf{89+ endpoints, 26 tables, 259 tests}, PostGIS geo-search, \textbf{Razorpay} with HMAC verification and reconciliation, and a \textbf{transactional outbox} on Celery.}
+    \resumeItem{k6 load test: \textbf{69,424 requests, zero 5xx}, peak \textbf{1,634 req/s}; 100 concurrent bookings for one slot $\rightarrow$ \textbf{exactly 1 succeeds}; killing an API worker failed \textbf{0 of 1,957} requests.}
+  \resumeItemListEnd
+  \resumeProject{CogniVault}{LangGraph, Qdrant, NeMo Guardrails, RAGAS, FastAPI}{https://cognivault-dev.vercel.app/}{https://github.com/honoursbhaduria/RAG}
+  \resumeItemListStart
+    \resumeItem{Enterprise document RAG: \textbf{3-node LangGraph agent} (planner $\rightarrow$ retriever $\rightarrow$ responder) over PDF, Office, HTML and text, with \textbf{cross-encoder reranking} (FlashRank) on Qdrant results.}
+    \resumeItem{\textbf{NeMo Guardrails} block jailbreaks before retrieval; \textbf{3-tier model fallback} through an LLM gateway; \textbf{RAGAS} evals on a golden dataset; end-to-end tracing with Logfire.}
+  \resumeItemListEnd
+  \resumeProject{Checkout}{FastAPI, Whisper, WebSockets, Qdrant, PostgreSQL}{https://checkout-emp.vercel.app/}{https://github.com/honoursbhaduria/checkout}
+  \resumeItemListStart
+    \resumeItem{Voice interview simulator: explainable \textbf{7-dimension weighted job-fit score} and a 3-stage adaptive interview streamed over \textbf{WebSockets}, with a \textbf{3-step speech-to-text fallback} (Whisper first).}
+    \resumeItem{Hardened for untrusted input: \textbf{prompt-injection boundaries} around uploaded documents, SSRF blocking, JWT refresh rotation with argon2; \textbf{28 endpoints}.}
+  \resumeItemListEnd
+  \resumeProject{Arize}{MediaPipe, OpenCV, Django REST, FastAPI, LangGraph}{https://arize-theta.vercel.app/}{https://github.com/honoursbhaduria/ARIZE}
+  \resumeItemListStart
+    \resumeItem{AI fitness coach with \textbf{real-time posture analysis}: \textbf{MediaPipe Pose} landmarks $\rightarrow$ joint angles $\rightarrow$ rep counting for squats, push-ups and curls with \textbf{live form feedback}.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%----------SKILLS----------
+\section{TECHNICAL SKILLS}
+\resumeListStart
+  \item \textbf{Languages:} Python, TypeScript, JavaScript, SQL, Go, C++
+  \item \textbf{Backend \& Data:} FastAPI, Django/DRF, Node.js, PostgreSQL/PostGIS, Redis, Celery, gRPC, WebSockets
+  \item \textbf{AI:} LangGraph agents, RAG, tool calling, guardrails, LLM evals (RAGAS), prompt-injection defence
+  \item \textbf{AI Dev Tools:} Claude Code, Codex CLI, Gemini CLI, Antigravity, MCP (Model Context Protocol)
+  \item \textbf{Delivery:} Docker, AWS (Lambda, SQS), Vercel, Render, Supabase, CI/CD, k6 load testing, Prometheus
+\resumeListEnd
+
+%----------ACHIEVEMENTS----------
+\section{ACHIEVEMENTS}
+\resumeListStart
+  \item \textbf{1st Place, iOS Developer Night (KIET):} won the Sustainable \& Social Impact track with \textbf{Parkezy}.
+  \item \textbf{1st Runner-Up, SRM College Hackathon} organised in collaboration with \textbf{Punjab National Bank}.
+  \item \textbf{2nd Runner-Up, DevJams}, the hackathon run by Google Developer Groups (GDG).
+\resumeListEnd
+
+\end{document}

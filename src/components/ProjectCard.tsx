@@ -17,10 +17,11 @@ export default function ProjectCard({
 
   return (
     <motion.div
-      className="p-3 sm:p-4 rounded-2xl border border-zinc-900/50 bg-zinc-950/20 backdrop-blur-sm flex gap-4 md:gap-8 flex-col md:flex-row hover:border-zinc-800/80 hover:bg-zinc-900/30 transition-all duration-500 group"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: idx * 0.08 }}
+      className="p-3 sm:p-4 rounded-2xl border border-zinc-900/50 bg-zinc-950/20 flex gap-4 md:gap-8 flex-col md:flex-row hover:border-zinc-800/80 hover:bg-zinc-900/30 transition-colors duration-300 group"
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+      transition={{ duration: 0.4, ease: "easeOut", delay: Math.min(idx, 3) * 0.05 }}
     >
       <WebsitePreview image={project.image} video={project.video} title={project.title} />
 
@@ -88,7 +89,7 @@ export default function ProjectCard({
             <Link
               href={project.liveLink}
               target="_blank"
-              className="text-xs md:text-sm text-black bg-white hover:bg-zinc-200 active:scale-95 transition-all rounded-lg font-bold px-3.5 py-1.5 sm:px-4 sm:py-2 shadow-[0_0_20px_rgba(255,255,255,0.1)] whitespace-nowrap"
+              className="text-xs md:text-sm text-black bg-white hover:bg-zinc-200 active:scale-95 transition rounded-lg font-bold px-3.5 py-1.5 sm:px-4 sm:py-2 shadow-[0_0_20px_rgba(255,255,255,0.1)] whitespace-nowrap"
             >
               Visit Live Site
             </Link>

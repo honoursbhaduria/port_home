@@ -5,7 +5,7 @@ import { ExperienceType } from "@/types";
 
 export default function ExperienceCard({ experience }: { experience: ExperienceType }) {
   return (
-    <article className="group flex flex-col gap-4 rounded-2xl border border-zinc-900/50 bg-zinc-950/20 p-3 backdrop-blur-sm transition duration-500 hover:border-zinc-800/80 hover:bg-zinc-900/30 sm:p-4 md:flex-row md:gap-8">
+    <article className="group flex flex-col gap-4 rounded-2xl border border-zinc-900/50 bg-zinc-950/20 p-3 transition-colors duration-300 hover:border-zinc-800/80 hover:bg-zinc-900/30 sm:p-4 md:flex-row md:gap-8">
       <WebsitePreview image={experience.image} video={experience.video} title={experience.company ?? experience.title} />
       <div className="flex min-w-0 flex-1 flex-col justify-between space-y-3 py-1 md:py-2">
         <div className="space-y-2.5">

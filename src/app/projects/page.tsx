@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { FolderGit2 } from "lucide-react";
 import SectionHeadingPill from "@/components/SectionHeadingPill";
 import ProjectGallery from "@/components/projects/ProjectGallery";
@@ -26,9 +27,11 @@ export default function ProjectsPage() {
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">All Projects</h1>
             <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-wider text-zinc-400">{projectCounts.total} Projects</span>
           </div>
-          <p className="max-w-2xl text-base leading-relaxed text-zinc-400">The complete collection, from full-stack and AI platforms to focused developer tools and applications serving real users.</p>
+          <p className="max-w-2xl text-base leading-relaxed text-zinc-400">The complete collection: AI agents and RAG platforms, production backends, apps serving real users, and real-time 3D games.</p>
         </header>
-        <ProjectGallery />
+        <Suspense fallback={null}>
+          <ProjectGallery />
+        </Suspense>
       </div>
     </section>
   );

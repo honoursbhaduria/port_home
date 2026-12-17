@@ -8,6 +8,21 @@ import { ExperienceType } from "@/types";
 
 const experience: ExperienceType[] = [
   {
+    title: "Founding Engineer · Full-time",
+    company: "Twiggle",
+    image: "/experience/twiggle.png",
+    video: "/experience/twiggle.mp4",
+    companyLink: "https://www.twiggle.co.in/",
+    duration: "Nov 2025 – Present",
+    description: "Founding engineer building backend and AI features for personalized travel planning.",
+    highlights: [
+      "Joined as AI Engineer Intern (Nov 2025 – Jun 2026, 8 months); now a full-time Founding Engineer.",
+      "Built Django backend features for personalized trips and travel recommendations.",
+      "Developed multi-step travel planning workflows using LangChain and LangGraph.",
+    ],
+    technologies: ["Django", "Python", "LangChain", "LangGraph"],
+  },
+  {
     title: "Full Stack Developer Intern",
     company: "PearlThoughts",
     image: "/experience/pearl-thoughts.png",
@@ -36,32 +51,18 @@ const experience: ExperienceType[] = [
     technologies: ["FastAPI", "Django", "Python", "gRPC", "Microservices"],
   },
   {
-    title: "AI Engineer Intern",
-    company: "Twiggle",
-    image: "/experience/twiggle.png",
-    video: "/experience/twiggle.mp4",
-    companyLink: "https://www.twiggle.co.in/",
-    duration: "Nov 2025 – Apr 2026",
-    description: "Built backend and AI features for personalized travel planning.",
-    highlights: [
-      "Built Django backend features for personalized trips and travel recommendations.",
-      "Developed multi-step travel planning workflows using LangChain and LangGraph.",
-    ],
-    technologies: ["Django", "Python", "LangChain", "LangGraph"],
-  },
-  {
-    title: "Open Source Contributor & Maintainer",
+    title: "Open Source Contributor",
     company: "CyberVidya",
     image: "/projects/users/cybervidya.pages.dev.png",
     video: "/projects/users/cybervidya.pages.dev.mp4",
     companyLink: "https://cybervidya.pages.dev/",
     duration: "2025 – Present",
-    description: "Developed attendance management features for college students.",
+    description: "Contribute features to the attendance portal KIET students use every day.",
     highlights: [
-      "Developed attendance management features serving 2,500+ daily student visits.",
-      "Co-maintain the platform, ship features, and resolve bugs with two maintainers.",
+      "Contribute to the open-source attendance and academics portal used by 2,000+ KIET students daily.",
+      "Built the theory and blended attendance-average logic and the FAQ section, plus mobile install guides and fixes.",
     ],
-    technologies: ["React", "Next.js", "TypeScript", "WebSockets"],
+    technologies: ["React", "TypeScript", "Vite", "Browser Extensions"],
   },
 ];
 

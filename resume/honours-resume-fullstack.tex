@@ -1,0 +1,100 @@
+%-------------------------
+% Full Stack and Backend Engineer Resume
+% Build all resumes: scripts/build-resume.sh   (needs the fontawesome5 package)
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{resume-style}
+
+\hypersetup{
+  pdftitle={Honours Bhadauria - Full Stack and Backend Engineer Resume},
+  pdfauthor={Honours Bhadauria},
+  pdfsubject={Resume},
+  pdfkeywords={Full Stack Engineer, Backend Engineer, FastAPI, Django, Node.js, PostgreSQL, Redis, Celery, React, Next.js, TypeScript}
+}
+
+\begin{document}
+
+\resumeHeader
+
+\resumeSummary{\textbf{Full Stack \& Backend Engineer} who designs for production: transactional data models, queues, idempotency, load testing and observability, with React and Next.js on top.}
+
+%----------EDUCATION----------
+\section{EDUCATION}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {\href{https://www.kiet.edu/}{KIET Group of Institutions}}{2024 -- 2028}
+    {B.Tech, Computer Science $|$ CGPA: 8.2}{Ghaziabad, Uttar Pradesh}
+\resumeSubHeadingListEnd
+
+%----------EXPERIENCE----------
+\section{EXPERIENCE}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {\href{https://www.twiggle.co.in/}{Twiggle}}{Nov 2025 -- Present}
+    {Founding Engineer (Full-time, since Jul 2026); AI Engineer Intern, Nov 2025 -- Jun 2026}{Remote}
+  \resumeItemListStart
+    \resumeItem{Promoted from an 8-month internship to \textbf{founding engineer}; build and own the \textbf{Django} backend for personalized trip planning and recommendations.}
+    \resumeItem{Developed \textbf{LangChain/LangGraph} multi-step planning workflows and the APIs that serve them.}
+  \resumeItemListEnd
+  \resumeSubheading
+    {\href{https://pearlthoughts.com/}{PearlThoughts}}{Jun 2026 -- Jul 2026}
+    {Full Stack Developer Intern}{Remote}
+  \resumeItemListStart
+    \resumeItem{Developed \textbf{REST APIs} and features for doctor--patient scheduling with \textbf{Django}, \textbf{React}, \textbf{MongoDB} and \textbf{BullMQ} background jobs.}
+  \resumeItemListEnd
+  \resumeSubheading
+    {\href{https://www.lawvriksh.com/}{LawVriksh}}{Apr 2026 -- May 2026}
+    {Backend Developer Intern}{Remote}
+  \resumeItemListStart
+    \resumeItem{Built \textbf{FastAPI microservices} and \textbf{gRPC} APIs for case and client management on a legal-tech platform, covering auth, business logic and PDF processing.}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------PROJECTS----------
+\section{PROJECTS}
+\resumeSubHeadingListStart
+  \resumeProject{Parkezy}{FastAPI, PostGIS, Celery, Redis, React Native}{https://parkezy-landing.vercel.app/}{https://github.com/honoursbhaduria/Parkezy-2.0}
+  \resumeItemListStart
+    \resumeItem{Two-sided parking marketplace: \textbf{89+ endpoints, 26 tables, 259 tests}, PostGIS geo-search, \textbf{Razorpay} with HMAC verification and reconciliation, and a \textbf{transactional outbox} on Celery.}
+    \resumeItem{k6 load test: \textbf{69,424 requests, zero 5xx}, peak \textbf{1,634 req/s}; 100 concurrent bookings for one slot $\rightarrow$ \textbf{exactly 1 succeeds}; killing an API worker failed \textbf{0 of 1,957} requests.}
+  \resumeItemListEnd
+  \resumeProject{Blastkart Arena}{TypeScript, Three.js, Node.js WebSockets, PostgreSQL}{https://smash-orpin-theta.vercel.app/}{https://github.com/honoursbhaduria/blastkart}
+  \resumeItemListStart
+    \resumeItem{Solo-built real-time multiplayer kart game: rooms up to \textbf{8v8}, \textbf{20 Hz} WebSocket snapshots with client interpolation and dead reckoning, per-socket rate limits, scrypt-hashed accounts.}
+  \resumeItemListEnd
+  \resumeProject{MovieDog}{React, Socket.IO, Node.js, LLM recommendations}{https://moviedog.vercel.app/}{}
+  \resumeItemListStart
+    \resumeItem{\textbf{Socket.IO watch parties} that keep playback in sync across viewers, cached LLM recommendations as structured JSON, and a search-grounded chatbot with retry and fallback on rate limits.}
+  \resumeItemListEnd
+  \resumeProject{Arize}{MediaPipe, OpenCV, Django REST, FastAPI, LangGraph}{https://arize-theta.vercel.app/}{https://github.com/honoursbhaduria/ARIZE}
+  \resumeItemListStart
+    \resumeItem{AI fitness coach with \textbf{real-time posture analysis}: \textbf{MediaPipe Pose} landmarks $\rightarrow$ joint angles $\rightarrow$ rep counting for squats, push-ups and curls with \textbf{live form feedback}.}
+  \resumeItemListEnd
+  \resumeProject{Checkout}{FastAPI, Whisper, WebSockets, Qdrant, PostgreSQL}{https://checkout-emp.vercel.app/}{https://github.com/honoursbhaduria/checkout}
+  \resumeItemListStart
+    \resumeItem{Voice interview simulator: explainable \textbf{7-dimension weighted job-fit score} and a 3-stage adaptive interview streamed over \textbf{WebSockets}, with a \textbf{3-step speech-to-text fallback} (Whisper first).}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%----------SKILLS----------
+\section{TECHNICAL SKILLS}
+\resumeListStart
+  \item \textbf{Languages:} Python, TypeScript, JavaScript, SQL, Go, C++
+  \item \textbf{Backend:} FastAPI, Django/DRF, Node.js, Express, NestJS, gRPC, REST, WebSockets, Socket.IO, Celery, BullMQ
+  \item \textbf{Data:} PostgreSQL, PostGIS, MongoDB, Redis, Prisma, SQLAlchemy, Alembic, Kafka
+  \item \textbf{Frontend:} React, Next.js, React Native, TanStack, Three.js
+  \item \textbf{Infra \& Tools:} Docker, AWS (Lambda, SQS, CloudWatch), CI/CD, k6, Prometheus, Grafana, Claude Code, Codex CLI
+\resumeListEnd
+
+%----------ACHIEVEMENTS----------
+\section{ACHIEVEMENTS}
+\resumeListStart
+  \item \textbf{1st Place, iOS Developer Night (KIET):} won the Sustainable \& Social Impact track with \textbf{Parkezy}.
+  \item \textbf{1st Runner-Up, SRM College Hackathon} organised in collaboration with \textbf{Punjab National Bank}.
+  \item \textbf{2nd Runner-Up, DevJams}, the hackathon run by Google Developer Groups (GDG).
+\resumeListEnd
+
+\end{document}

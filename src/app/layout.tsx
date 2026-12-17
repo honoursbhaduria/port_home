@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import FadeIn from "@/components/FadeIn";
+import MotionProvider from "@/components/MotionProvider";
 import { FloatingDockWrapper } from "@/components/FloatingDockWrapper";
 
 const geist = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Honours Bhadauria | Full-Stack Developer",
+  title: "Honours Bhadauria | Founding Engineer · Full-Stack & AI",
   description:
     "Hi, I'm Honours Bhadauria — a Full-Stack Developer from Delhi, India. I build modern, scalable, and impactful web applications using Next.js, React, Tailwind CSS, Express.js, Node.js, and MongoDB. Always eager to learn, grow, and take on new challenges. Let's connect and create something impactful together! 🚀",
   keywords: [
@@ -55,13 +55,13 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
       </head>
       <body className="antialiased relative">
-        <Navbar />
-        <div className="flex flex-col min-h-screen">
-          <FadeIn>
+        <MotionProvider>
+          <Navbar />
+          <div className="flex flex-col min-h-screen">
             <main className="main-container flex-1">{children}</main>
-          </FadeIn>
-        </div>
-        <FloatingDockWrapper />
+          </div>
+          <FloatingDockWrapper />
+        </MotionProvider>
       </body>
     </html>
   );

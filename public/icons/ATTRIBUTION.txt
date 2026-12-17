@@ -1,4 +1,4 @@
-Toolkit icons use local SVGs from Devicon, Simple Icons, Lobe Icons, and the portfolio's existing icon artwork. Some logo colors have been adjusted for visibility. Brand names and marks belong to their respective owners.
+Toolkit icons use local SVGs from Devicon, Simple Icons, Lobe Icons, and the portfolio's existing icon artwork. Some logo colors have been adjusted for visibility. The RAG icon uses the "file-search" shape from Lucide (ISC License, https://lucide.dev). Brand names and marks belong to their respective owners.
 
 
 ---
