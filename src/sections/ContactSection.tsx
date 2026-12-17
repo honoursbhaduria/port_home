@@ -41,7 +41,7 @@ export default function ContactSection() {
                 <IconBrandGithub className="w-5 h-5" />
               </Link>
               <Link
-                href="https://www.linkedin.com/in/honoursbhadauria/"
+                href="https://www.linkedin.com/in/honours-bhadauria-49714a326/"
                 target="_blank"
                 className="p-2 flex items-center bg-stone-100/5 rounded-full hover:bg-stone-100/10 transition duration-300"
               >
