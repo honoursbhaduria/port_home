@@ -5,6 +5,8 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
+import ChipHighlight, { usePrevious } from "@/components/ChipHighlight";
+import { useMinWidth } from "@/hooks/useMinWidth";
 import type { ProjectType } from "@/types";
 import {
   aiProjects,
@@ -81,24 +83,23 @@ export default function ProjectsShowcase({ featured }: { featured: ProjectType[]
   ];
 
   const [activeId, setActiveId] = React.useState("featured");
-  const chipRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
+  const previousId = usePrevious(activeId);
+  const isWide = useMinWidth(640);
+  // Phones show the chips in a 3-column grid; from sm up they sit in one row.
+  const rowOf = (id: string) => Math.floor(categories.findIndex((category) => category.id === id) / 3);
+  const slide = isWide || rowOf(previousId) === rowOf(activeId);
   const active = categories.find((category) => category.id === activeId) ?? categories[0];
   // Featured always shows all of its picks; other categories link out past the limit.
   const shown = active.id === "featured" ? active.projects : active.projects.slice(0, INLINE_LIMIT);
   const hidden = active.projects.length - shown.length;
 
-  function select(id: string) {
-    setActiveId(id);
-    // On a phone the chip row scrolls sideways: bring the chosen chip to the middle.
-    chipRefs.current[id]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-  }
 
   return (
     <div className="space-y-6">
       <div
         role="tablist"
         aria-label="Project categories"
-        className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+        className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap"
       >
         {categories.map((category) => {
           const isActive = category.id === activeId;
@@ -106,30 +107,23 @@ export default function ProjectsShowcase({ featured }: { featured: ProjectType[]
           return (
             <button
               key={category.id}
-              ref={(element) => {
-                chipRefs.current[category.id] = element;
-              }}
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => select(category.id)}
-              className={`relative inline-flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+              onClick={() => setActiveId(category.id)}
+              className={`relative inline-flex min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-xl border px-1.5 py-2 text-xs font-medium transition-colors duration-200 sm:shrink-0 sm:justify-start sm:gap-2 sm:px-3.5 sm:text-sm ${
                 isActive
                   ? "border-transparent text-zinc-950"
                   : "border-zinc-800 bg-zinc-900/60 text-zinc-300 hover:border-zinc-600 hover:text-white"
               }`}
             >
               {isActive && (
-                <motion.span
-                  layoutId="homeProjectChip"
-                  className="absolute inset-0 rounded-xl bg-white"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
+                <ChipHighlight layoutId="homeProjectChip" slide={slide} className="absolute inset-0 rounded-xl bg-white" />
               )}
-              <span className="relative">{category.label}</span>
+              <span className="relative truncate">{category.label}</span>
               <span
-                className={`relative rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                  isActive ? "bg-zinc-200 text-zinc-900" : "bg-zinc-800 text-zinc-400"
+                className={`relative rounded-full text-[10px] font-bold sm:px-1.5 sm:py-0.5 ${
+                  isActive ? "text-zinc-500 sm:bg-zinc-200 sm:text-zinc-900" : "text-zinc-500 sm:bg-zinc-800 sm:text-zinc-400"
                 }`}
               >
                 {count}
@@ -139,7 +133,7 @@ export default function ProjectsShowcase({ featured }: { featured: ProjectType[]
         })}
         <Link
           href="/projects"
-          className="inline-flex shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+          className="col-span-2 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-dashed border-zinc-800 px-3 py-2 text-xs font-medium text-zinc-400 transition-colors hover:text-white sm:col-span-1 sm:border-0 sm:text-sm"
         >
           All {projectCounts.total} projects
           <ArrowRight size={14} />

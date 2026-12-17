@@ -9,7 +9,7 @@ export default function SectionHeading({
 }) {
   return (
     <div>
-      <h3 className="text-3xl font-semibold">{children}</h3>
+      <h3 className="text-2xl font-semibold sm:text-3xl">{children}</h3>
       {subText && <p className="text-sm text-secondaryText mt-3">{subText}</p>}
     </div>
   );

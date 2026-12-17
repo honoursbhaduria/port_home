@@ -23,7 +23,7 @@ export default function IntroSection() {
 
             <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
               <div
-                className="relative shrink-0 size-30 md:size-40 cursor-pointer [perspective:1000px]"
+                className="relative shrink-0 size-24 sm:size-30 md:size-40 cursor-pointer [perspective:1000px]"
                 onMouseEnter={() => setIsFlipped(true)}
                 onMouseLeave={() => setIsFlipped(false)}
               >
@@ -59,11 +59,11 @@ export default function IntroSection() {
               <ResumeCard />
             </div>
 
-            <div className="text-5xl font-bold tracking-tight">
+            <div className="text-[2.15rem] font-bold leading-tight tracking-tight sm:text-5xl">
               <h1>Hi, I&apos;m Honours Bhadauria</h1>
             </div>
 
-            <p className="max-w-3xl text-base leading-relaxed text-secondaryText md:text-lg md:leading-8">
+            <p className="max-w-3xl text-[15px] leading-relaxed text-secondaryText sm:text-base md:text-lg md:leading-8">
               <span className="font-medium text-white">Founding Engineer at Twiggle</span>. I build and ship
               backends, AI agents and full-stack products that run in production.
             </p>

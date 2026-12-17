@@ -1,7 +1,8 @@
 "use client";
 import React from "react";
 import { Layers } from "lucide-react";
-import { motion } from "framer-motion";
+import ChipHighlight, { usePrevious } from "@/components/ChipHighlight";
+import { useMinWidth } from "@/hooks/useMinWidth";
 import { projectCounts } from "@/data/projects";
 
 export type ProjectTabType = "all" | "major" | "minor" | "users" | "games" | "ai" | "fullstack";
@@ -26,8 +27,8 @@ export default function ProjectTabs({
   activeTab,
   setActiveTab,
 }: ProjectTabsProps) {
-  const tabRefs = React.useRef<Partial<Record<ProjectTabType, HTMLButtonElement | null>>>({});
-
+  const previousTab = usePrevious(activeTab);
+  const isWide = useMinWidth(640);
   const tabs: TabItem[] = [
     {
       id: "all",
@@ -49,7 +50,7 @@ export default function ProjectTabs({
     },
     {
       id: "users",
-      label: "With Users",
+      label: "Real users",
       count: projectCounts.users,
     },
     {
@@ -69,26 +70,25 @@ export default function ProjectTabs({
     },
   ];
 
-  // Keep the chosen pill in view when the row scrolls sideways on a phone.
-  React.useEffect(() => {
-    tabRefs.current[activeTab]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-  }, [activeTab]);
+  // Phones: "All" fills the first row, then rows of three. From sm up: one row.
+  const rowOf = (id: ProjectTabType) => {
+    const index = tabs.findIndex((tab) => tab.id === id);
+    return index <= 0 ? 0 : 1 + Math.floor((index - 1) / 3);
+  };
+  const slide = isWide || rowOf(previousTab) === rowOf(activeTab);
 
   return (
     <div className="w-full">
-      {/* One row of pills; on phones it scrolls sideways */}
-      <div className="no-scrollbar relative -mx-5 flex snap-x flex-nowrap items-center gap-1.5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">
+      {/* Phones: a 3-column grid ("All" across the top). From sm up: one row. */}
+      <div className="no-scrollbar relative grid grid-cols-3 gap-2 sm:flex sm:flex-nowrap sm:items-center sm:gap-1.5 sm:overflow-x-auto">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
-              ref={(element) => {
-                tabRefs.current[tab.id] = element;
-              }}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative snap-start px-3 py-2 rounded-xl text-xs lg:text-sm font-medium flex items-center gap-1.5 transition-colors duration-250 cursor-pointer shrink-0 whitespace-nowrap ${
+              className={`relative min-w-0 justify-center px-1.5 sm:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium flex items-center gap-1.5 transition-colors duration-250 cursor-pointer shrink-0 whitespace-nowrap ${tab.id === "all" ? "col-span-3" : ""} ${
                 isActive
                   ? "text-zinc-950 font-semibold border border-transparent"
                   : "bg-zinc-900/60 hover:bg-zinc-800/80 text-zinc-400 hover:text-zinc-200 border border-zinc-800/80"
@@ -98,16 +98,10 @@ export default function ProjectTabs({
               }}
             >
               {isActive && (
-                <motion.div
+                <ChipHighlight
                   layoutId="activeProjectTabIndicator"
-                  className="absolute inset-0 bg-white rounded-xl shadow-[0_2px_14px_rgba(255,255,255,0.2),0_1px_3px_rgba(0,0,0,0.3)] pointer-events-none"
-                  style={{ zIndex: 0 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 350,
-                    damping: 28,
-                    mass: 0.8,
-                  }}
+                  slide={slide}
+                  className="pointer-events-none absolute inset-0 z-0 rounded-xl bg-white shadow-[0_2px_14px_rgba(255,255,255,0.2),0_1px_3px_rgba(0,0,0,0.3)]"
                 />
               )}
               <span className="relative z-10 flex items-center gap-2">

@@ -20,14 +20,14 @@ export default function ProjectsPage() {
             <FolderGit2 size={18} className="text-pink-400" />
             <p>Project collection</p>
           </SectionHeadingPill>
-          <Link href="/#projects" className="rounded-lg border border-zinc-800 px-3 py-2 text-sm text-zinc-400 transition hover:border-zinc-600 hover:text-white">Back to portfolio</Link>
+          <Link href="/#projects" className="rounded-lg border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400 sm:py-2 sm:text-sm transition hover:border-zinc-600 hover:text-white">Back to portfolio</Link>
         </div>
         <header className="space-y-3">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">All Projects</h1>
+            <h1 className="text-[1.75rem] font-bold tracking-tight sm:text-4xl">All Projects</h1>
             <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-wider text-zinc-400">{projectCounts.total} Projects</span>
           </div>
-          <p className="max-w-2xl text-base leading-relaxed text-zinc-400">The complete collection: AI agents and RAG platforms, production backends, apps serving real users, and real-time 3D games.</p>
+          <p className="max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">The complete collection: AI agents and RAG platforms, production backends, apps serving real users, and real-time 3D games.</p>
         </header>
         <Suspense fallback={null}>
           <ProjectGallery />
