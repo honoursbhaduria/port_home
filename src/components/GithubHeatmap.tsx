@@ -56,6 +56,18 @@ export default function GithubHeatmap() {
     };
   }, []);
 
+  // On narrow screens the year scrolls sideways: start at the latest weeks, not the oldest.
+  React.useEffect(() => {
+    if (!data) return;
+    const frame = requestAnimationFrame(() => {
+      const scroller = Array.from(wrapper.current?.querySelectorAll<HTMLElement>("*") ?? []).find(
+        (element) => element.scrollWidth > element.clientWidth + 1 && getComputedStyle(element).overflowX !== "visible"
+      );
+      if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [data]);
+
   // One tooltip for the whole grid (event delegation) instead of hundreds of tooltip components.
   function showTooltip(event: React.PointerEvent<HTMLDivElement>) {
     const target = (event.target as Element).closest<SVGRectElement>("rect[data-date]");
