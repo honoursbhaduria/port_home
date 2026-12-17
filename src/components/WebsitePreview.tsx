@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { autoplayEnabled, claimAutoplay, dismissAutoplay, registerAutoplay } from "@/lib/scrollAutoplay";
 
 export default function WebsitePreview({
   image,
@@ -33,8 +34,10 @@ export default function WebsitePreview({
     const element = player.current;
     if (!element || !video || failed) return;
     requested.current = true;
-    // Load only after hover or tap, preserving the user gesture on mobile.
+    // Load only when needed: hover, tap, or (on phones) when it settles in the middle of the screen.
     if (!element.getAttribute("src")) element.src = video;
+    // Muted + inline is what lets phones play it without a tap.
+    element.muted = true;
     try {
       await element.play();
       if (!requested.current) element.pause();
@@ -56,6 +59,19 @@ export default function WebsitePreview({
     };
   }, [stop]);
 
+  const startRef = useRef(start);
+  useEffect(() => { startRef.current = start; });
+
+  // Phones: play whichever preview the user has scrolled to, one at a time.
+  useEffect(() => {
+    const element = container.current;
+    if (!element || !video || !autoplayEnabled()) return;
+    return registerAutoplay(element, {
+      play: () => { if (!requested.current) void startRef.current(); },
+      stop,
+    });
+  }, [video, stop]);
+
   return (
     <button
       ref={container}
@@ -69,7 +85,14 @@ export default function WebsitePreview({
       onPointerLeave={(event) => { if (event.pointerType === "mouse") stop(); }}
       onClick={(event) => {
         if (event.detail === 0 || pointerType.current !== "mouse") {
-          if (requested.current) stop(); else void start();
+          const element = container.current;
+          if (requested.current) {
+            stop();
+            if (element) dismissAutoplay(element);
+          } else {
+            if (element) claimAutoplay(element);
+            void start();
+          }
         }
       }}
       onBlur={stop}
