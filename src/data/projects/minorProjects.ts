@@ -1,6 +1,6 @@
 import { ProjectType } from "@/types";
 
-export const minorProjects: ProjectType[] = [
+const recentMinorProjects: ProjectType[] = [
   {
     image: "/projects/minor/scout.png",
     video: "/projects/minor/scout.mp4",
@@ -73,6 +73,10 @@ export const minorProjects: ProjectType[] = [
     liveLink: "https://django-from-zero-to-pro.vercel.app/",
     repoLink: "https://github.com/honoursbhaduria/Django-From-Zero-to-Pro",
   },
+];
+
+/** Older, smaller builds: listed after everything else in the Minor, AI and Full Stack tabs. */
+export const olderMinorProjects: ProjectType[] = [
   {
     image: "/projects/major/log-scanner.png",
     // Animated home-screen capture; a fresh tour requires a demo login.
@@ -181,3 +185,5 @@ export const minorProjects: ProjectType[] = [
     repoLink: "https://github.com/honoursbhaduria/PlantCare-AI-Advanced-Plant-Disease-Detection-Using-Transfer-Learning",
   },
 ];
+
+export const minorProjects: ProjectType[] = [...recentMinorProjects, ...olderMinorProjects];

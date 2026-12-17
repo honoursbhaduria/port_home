@@ -4,15 +4,19 @@ export { usersProjects } from "./usersProjects";
 export { gamesProjects } from "./gamesProjects";
 
 import { majorProjects } from "./majorProjects";
-import { minorProjects } from "./minorProjects";
+import { minorProjects, olderMinorProjects } from "./minorProjects";
 import { usersProjects } from "./usersProjects";
 import { gamesProjects } from "./gamesProjects";
 
+const olderTitles = new Set(olderMinorProjects.map((project) => project.title));
+
+// Strongest work first; the older minor builds go last so they never lead a tab.
 export const allProjects = [
   ...majorProjects,
-  ...minorProjects,
+  ...minorProjects.filter((project) => !olderTitles.has(project.title)),
   ...usersProjects,
   ...gamesProjects,
+  ...olderMinorProjects,
 ];
 
 export const aiProjects = allProjects.filter((project) => project.tags.includes("ai"));
