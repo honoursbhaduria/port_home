@@ -15,6 +15,7 @@ export const navLinks: navLinkType[] = [
   { label: "Skills", id: "skills" },
   { label: "Projects", id: "projects" },
   { label: "Experience", id: "experience" },
+  { label: "Hackathons", id: "hackathons" },
   { label: "Contact", id: "contact" },
 ];
 

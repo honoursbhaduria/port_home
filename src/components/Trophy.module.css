@@ -1,0 +1,60 @@
+.trophy {
+  display: block;
+  overflow: visible;
+}
+
+/* A narrow band of light that sweeps across the metal now and then. */
+.sweep {
+  transform: translateX(-70px) skewX(-20deg);
+  animation: sweep 5.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  animation-delay: var(--trophy-delay, 0s);
+}
+
+/* The four-point glint on the rim brightens just after the sweep passes. */
+.glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: glint 5.5s ease-in-out infinite;
+  animation-delay: var(--trophy-delay, 0s);
+}
+
+@keyframes sweep {
+  0%,
+  55% {
+    transform: translateX(-70px) skewX(-20deg);
+  }
+  85%,
+  100% {
+    transform: translateX(80px) skewX(-20deg);
+  }
+}
+
+@keyframes glint {
+  0%,
+  70% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+    opacity: 0;
+  }
+  .glint {
+    animation: none;
+    opacity: 0.85;
+    transform: scale(0.7);
+  }
+}
